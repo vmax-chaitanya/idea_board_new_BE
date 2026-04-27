@@ -1,0 +1,107 @@
+{
+  "info": {
+    "_postman_id": "8f932948-8565-46cf-b65f-4caf6b4f5db8",
+    "name": "Idea Board Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for Idea Board backend routes."
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        },
+        "description": "Verify API is running."
+      },
+      "response": []
+    },
+    {
+      "name": "Create Idea",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Dark mode\",\n  \"description\": \"Please add dark theme\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/ideas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ideas"
+          ]
+        },
+        "description": "Create an idea with auto-categorization."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Ideas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/ideas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ideas"
+          ]
+        },
+        "description": "Fetch all ideas sorted by votes and created_at."
+      },
+      "response": []
+    },
+    {
+      "name": "Upvote Idea",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/ideas/{{ideaId}}/upvote",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ideas",
+            "{{ideaId}}",
+            "upvote"
+          ]
+        },
+        "description": "Increment votes by 1 for a specific idea."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "ideaId",
+      "value": "replace-with-idea-uuid"
+    }
+  ]
+}
